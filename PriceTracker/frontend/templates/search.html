@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+{% block title_suffix %} — Search{% endblock %}
+
+{% block content %}
+
+{# ── Top action bar ──────────────────────────────────────────────────── #}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <h4 class="mb-0 me-2">Search Results <span class="badge bg-secondary fs-6">{{ total }}</span></h4>
+  <div class="ms-auto d-flex flex-wrap gap-2 align-items-center">
+    <form method="post" action="/search/notify-all">
+      <button class="btn btn-outline-primary btn-sm">Notify All</button>
+    </form>
+    <form method="post" action="/search/run-scrape">
+      <button class="btn btn-outline-secondary btn-sm">Run Scrape Now</button>
+    </form>
+    <form method="get" action="/search" class="d-flex align-items-center gap-1">
+      <input type="hidden" name="sort" value="{{ sort }}">
+      <input type="hidden" name="dir" value="{{ direction }}">
+      <label class="form-label mb-0 text-muted small">Rows:</label>
+      <select name="size" class="form-select form-select-sm" style="width:80px" onchange="this.form.submit()">
+        {% for opt in [20, 50, 100] %}
+        <option value="{{ opt }}" {% if size == opt %}selected{% endif %}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </form>
+  </div>
+</div>
+
+{% if rows %}
+
+{# ── Sort helpers ────────────────────────────────────────────────────── #}
+{% macro sort_link(col, label) %}
+  {% set next_dir = 'desc' if (sort == col and direction == 'asc') else 'asc' %}
+  <a href="{{ url_for('search', sort=col, dir=next_dir, page=1, size=size) }}"
+     class="text-white text-decoration-none d-flex align-items-center gap-1">
+    {{ label }}
+    {% if sort == col %}
+      <span class="text-warning">{{ '↑' if direction == 'asc' else '↓' }}</span>
+    {% else %}
+      <span class="text-secondary small">↕</span>
+    {% endif %}
+  </a>
+{% endmacro %}
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>{{ sort_link('name', 'Product') }}</th>
+          <th>Shop</th>
+          <th>{{ sort_link('price', 'Current Price') }}</th>
+          <th>{{ sort_link('available', 'Availability') }}</th>
+          <th>{{ sort_link('last_checked', 'Last Checked') }}</th>
+          <th>Trend</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        {# Row colour #}
+        {% if not row.available and row.available is not none %}
+          {% set row_class = 'table-danger' %}
+        {% else %}
+          {% set row_class = '' %}
+        {% endif %}
+
+        {# Trend #}
+        {% if row.current_price is not none and row.prev_price is not none %}
+          {% if row.current_price < row.prev_price %}
+            {% set trend = '↓' %}{% set trend_class = 'text-success fw-bold' %}
+          {% elif row.current_price > row.prev_price %}
+            {% set trend = '↑' %}{% set trend_class = 'text-danger fw-bold' %}
+          {% else %}
+            {% set trend = '—' %}{% set trend_class = 'text-muted' %}
+          {% endif %}
+        {% else %}
+          {% set trend = '—' %}{% set trend_class = 'text-muted' %}
+        {% endif %}
+
+        <tr class="{{ row_class }}">
+          <td>
+            <a href="{{ row.url }}" target="_blank" class="fw-semibold text-decoration-none text-dark">
+              {{ row.name }}
+            </a>
+          </td>
+          <td class="text-muted small">{{ row.shop_name or (row.url | domain) }}</td>
+          <td>
+            {% if row.current_price is not none %}
+              <strong>{{ '{:,.0f}'.format(row.current_price) }}</strong>
+              <span class="text-muted small">{{ row.currency }}</span>
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if row.available is not none %}
+              {% if row.available %}
+                <span class="badge bg-success">In stock</span>
+              {% else %}
+                <span class="badge bg-danger">Out of stock</span>
+              {% endif %}
+            {% else %}
+              <span class="text-muted">—</span>
+            {% endif %}
+          </td>
+          <td class="text-muted small">{{ row.last_checked[:16] if row.last_checked else '—' }}</td>
+          <td class="{{ trend_class }}">{{ trend }}</td>
+          <td class="text-end text-nowrap">
+            <form method="post" action="/search/notify/{{ row.id }}" class="d-inline">
+              <input type="hidden" name="sort" value="{{ sort }}">
+              <input type="hidden" name="dir" value="{{ direction }}">
+              <input type="hidden" name="page" value="{{ page }}">
+              <input type="hidden" name="size" value="{{ size }}">
+              <button class="btn btn-sm btn-outline-primary py-0 px-2">Notify</button>
+            </form>
+            <button class="btn btn-sm btn-outline-secondary py-0 px-2"
+              onclick='showHistory({{ row.id }}, {{ row.name | tojson }})'>
+              History
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{# ── Pagination ──────────────────────────────────────────────────────── #}
+{% if total_pages > 1 %}
+<nav class="mt-3 d-flex align-items-center gap-3">
+  <ul class="pagination pagination-sm mb-0">
+    <li class="page-item {% if page == 1 %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('search', sort=sort, dir=direction, page=page-1, size=size) }}">Prev</a>
+    </li>
+    {% for p in range(1, total_pages + 1) %}
+      {% if p == page or p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+        <li class="page-item {% if p == page %}active{% endif %}">
+          <a class="page-link" href="{{ url_for('search', sort=sort, dir=direction, page=p, size=size) }}">{{ p }}</a>
+        </li>
+      {% elif p == page - 3 or p == page + 3 %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+      {% endif %}
+    {% endfor %}
+    <li class="page-item {% if page == total_pages %}disabled{% endif %}">
+      <a class="page-link" href="{{ url_for('search', sort=sort, dir=direction, page=page+1, size=size) }}">Next</a>
+    </li>
+  </ul>
+  <span class="text-muted small">Page {{ page }} of {{ total_pages }} &middot; {{ total }} products</span>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="text-center text-muted py-5">
+  <p class="mb-2">No products tracked yet.</p>
+  <a href="/products" class="btn btn-primary btn-sm">Add a product</a>
+</div>
+{% endif %}
+
+{# ── Price History Modal ──────────────────────────────────────────────── #}
+<div class="modal fade" id="historyModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="historyModalLabel">Price History</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" style="min-height: 320px;">
+        <div id="historyChartWrap" class="d-flex align-items-center justify-content-center" style="min-height: 280px;">
+          <span class="text-muted">Loading…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>
+let priceChart = null;
+
+async function showHistory(productId, productName) {
+  document.getElementById('historyModalLabel').textContent = productName + ' — Price History';
+  document.getElementById('historyChartWrap').innerHTML =
+    '<div class="spinner-border text-primary" role="status"><span class="visually-hidden">Loading…</span></div>';
+  new bootstrap.Modal(document.getElementById('historyModal')).show();
+
+  try {
+    const res = await fetch('/search/history/' + productId);
+    const data = await res.json();
+
+    if (priceChart) { priceChart.destroy(); priceChart = null; }
+
+    const wrap = document.getElementById('historyChartWrap');
+    if (!data.history.length) {
+      wrap.innerHTML = '<p class="text-muted">No price history recorded yet.</p>';
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    wrap.innerHTML = '';
+    wrap.appendChild(canvas);
+
+    priceChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: data.history.map(h => h.timestamp.substring(0, 16)),
+        datasets: [{
+          label: 'Price',
+          data: data.history.map(h => h.price),
+          borderColor: '#0d6efd',
+          backgroundColor: 'rgba(13,110,253,0.08)',
+          tension: 0.2,
+          fill: true,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: false },
+          x: { ticks: { maxTicksLimit: 12, maxRotation: 45 } }
+        }
+      }
+    });
+  } catch (e) {
+    document.getElementById('historyChartWrap').innerHTML =
+      '<p class="text-danger">Failed to load history.</p>';
+  }
+}
+</script>
+{% endblock %}

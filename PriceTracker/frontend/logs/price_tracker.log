@@ -1,0 +1,40 @@
+2026-05-29 22:56:54 | INFO     | db.database | Database initialised at data/price_tracker.db
+2026-05-29 22:56:54 | INFO     | db.database | Database migration complete
+2026-05-29 22:56:54 | INFO     | db.database | Seeded shop 'Darwin'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded shop 'Maximum'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone 17 Pro 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone Air 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone 16 128GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone 15 128GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone 13 128GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy S25 FE 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy S25 Ultra 512GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy A56 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy A26 128GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Xiaomi 15T Pro 1TB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Apple iPhone 17 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy S25 FE 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy S26 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Samsung Galaxy A36 256GB'
+2026-05-29 22:56:54 | INFO     | db.database | Seeded product 'Xiaomi 15T Pro 1TB'
+2026-05-29 22:56:54 | INFO     | db.database | DB seed complete
+2026-05-29 22:57:35 | INFO     | scraper.runner | Starting scrape cycle — 15 product(s)
+2026-05-29 22:57:43 | INFO     | scraper.runner | product_id=1 | price=26799.0 MDL | available=True | name='Apple iPhone 14 Plus 512 GB Blue 6.7" | 12 MP | 6 GB | Single SIM Cashback 720 lei'
+2026-05-29 22:57:46 | INFO     | scraper.runner | product_id=2 | price=19999.0 MDL | available=True | name='Sony Xperia 1 III 256 GB Green 6.5" | 12 MP | 12 GB | Dual SIM Cashback 570 lei'
+2026-05-29 22:57:50 | INFO     | scraper.runner | product_id=3 | price=16499.0 MDL | available=True | name='Sony Xperia 1 III 256 GB Green 6.5" | 12 MP | 12 GB | Dual SIM Cashback 570 lei'
+2026-05-29 22:57:54 | INFO     | scraper.runner | product_id=4 | price=13799.0 MDL | available=True | name='Asus Zenfone 10 5G 256 GB White 5.9" | 50 MP | 8 GB | Dual SIM Cashback 510 lei'
+2026-05-29 22:57:59 | INFO     | scraper.runner | product_id=5 | price=7003.0 MDL | available=True | name='Samsung Galaxy M52 128 GB Blue 6.7" | 64 MP | 6 GB | Dual SIM Cashback 297 lei'
+2026-05-29 22:58:02 | INFO     | scraper.runner | product_id=6 | price=12799.0 MDL | available=True | name='Asus Zenfone 10 5G 256 GB White 5.9" | 50 MP | 8 GB | Dual SIM Cashback 510 lei'
+2026-05-29 22:58:07 | INFO     | scraper.runner | product_id=7 | price=27899.0 MDL | available=True | name='Apple iPhone 14 Plus 512 GB Blue 6.7" | 12 MP | 6 GB | Single SIM Cashback 720 lei'
+2026-05-29 22:58:10 | INFO     | scraper.runner | product_id=8 | price=7799.0 MDL | available=True | name='OnePlus Nord CE 5G 128 GB Void Blue 6.43" | 64 MP | 8 GB | Dual SIM Cashback 240 lei'
+2026-05-29 22:58:13 | INFO     | scraper.runner | product_id=9 | price=4499.0 MDL | available=True | name='Realme C35 128 GB Black 6.6" | 50 MP | 4 GB | Dual SIM Cashback 132 lei'
+2026-05-29 22:58:16 | INFO     | scraper.runner | product_id=10 | price=14999.0 MDL | available=True | name='Asus Zenfone 10 5G 256 GB White 5.9" | 50 MP | 8 GB | Dual SIM Cashback 510 lei'
+2026-05-29 22:58:22 | INFO     | scraper.runner | product_id=11 | price=20199.0 MDL | available=True | name='Smartphone Apple iPhone 17 256GB Lavender MG6M4'
+2026-05-29 22:58:28 | INFO     | scraper.runner | product_id=12 | price=12799.0 MDL | available=True | name='Smartphone Samsung S731 Galaxy S25 FE 5G 256GB Jetblack'
+2026-05-29 22:58:44 | INFO     | scraper.runner | product_id=13 | price=18399.0 MDL | available=True | name='Smartphone Samsung S942 Galaxy S26 256GB White'
+2026-05-29 22:58:49 | INFO     | scraper.runner | product_id=14 | price=7799.0 MDL | available=True | name='Smartphone Samsung A366 Galaxy A36 5G 256GB Light Green'
+2026-05-29 22:58:54 | INFO     | scraper.runner | product_id=15 | price=1699.0 MDL | available=True | name='Căști fără fir Xiaomi Buds 5 Pro Titanium'
+2026-05-29 22:58:54 | INFO     | scraper.runner | Scrape cycle done in 79.3s — ok=15 fail=0
+2026-05-29 23:03:14 | INFO     | db.database | Database initialised at data/price_tracker.db
+2026-05-29 23:03:14 | INFO     | db.database | Database migration complete
+2026-05-29 23:03:14 | INFO     | db.database | DB seed complete

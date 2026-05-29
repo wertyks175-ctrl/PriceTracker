@@ -1,0 +1,24 @@
+body {
+  font-size: 0.9rem;
+}
+
+.table th a {
+  white-space: nowrap;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.navbar-brand {
+  letter-spacing: 0.03em;
+}
+
+.pagination .page-link {
+  font-size: 0.8rem;
+}
+
+/* Keep table rows readable when coloured */
+.table-success td, .table-danger td {
+  color: inherit;
+}

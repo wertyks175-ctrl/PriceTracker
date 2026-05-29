@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title_suffix %} — Shops{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="mb-0">Shops</h4>
+  <span class="text-muted small">Configured shops — read-only</span>
+</div>
+
+{% if shops %}
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Name</th>
+          <th>Category URL</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Date Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for shop in shops %}
+        <tr>
+          <td class="fw-semibold">{{ shop.name }}</td>
+          <td>
+            <a href="{{ shop.base_url }}" target="_blank" class="text-truncate d-inline-block text-muted small" style="max-width:320px">
+              {{ shop.base_url }}
+            </a>
+          </td>
+          <td class="text-muted small">{{ shop.notes or '—' }}</td>
+          <td>
+            <span class="badge {% if shop.active %}bg-success{% else %}bg-secondary{% endif %}">
+              {{ 'Active' if shop.active else 'Inactive' }}
+            </span>
+          </td>
+          <td class="text-muted small">{{ shop.date_added[:10] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="text-center text-muted py-5">
+  <p>No shops configured.</p>
+</div>
+{% endif %}
+{% endblock %}

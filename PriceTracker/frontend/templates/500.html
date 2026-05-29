@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title_suffix %} — Server Error{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h1 class="display-4 text-muted">500</h1>
+  <p class="lead">Something went wrong.</p>
+  {% if error %}<p class="text-muted small">{{ error }}</p>{% endif %}
+  <a href="/" class="btn btn-primary">Go to dashboard</a>
+</div>
+{% endblock %}
